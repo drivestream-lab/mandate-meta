@@ -102,6 +102,14 @@ Planned 30 Nov 2026, when KD lifted the pause. W2 takes an outline from the prog
 
 Order: W2-01, 02, 04, 08 first; then 03, 05, 09, 11a; then 06 and 10; then 07; then 11b and the wave PR into `main`.
 
+**Decisions taken during W2 (30 Nov 2026).**
+
+- W2-05 is split into 05a (workflow model and step rules), 05b (work item pin, artifacts and stop storage, with a migration applied by the lab deployer), 05c (the engine), 05d (roles in the running app, the assignment cross-check and stall escalation) and 05e (outside content marked in production).
+- Assigning step work (amends EOQ-07, KD): Mandate's Paperclip agent may assign tasks to agents, and nothing more; it still cannot create agents or skills or configure agents. Readiness checks exactly that permission set. Mandate assigns a step only to the agent the ledger shows hired into that role on that programme and records each assignment; the sweep compares Paperclip's assignments with the ledger and escalates any it cannot explain; an assigned step that does not start in time escalates (J-21). The check moves into `paperclip-plugin-rules` in W5.
+- Role cards live in the meta repo at `config/roles/{role}.yaml`, read at the programme's pinned meta commit.
+- The outline and PRD standards are read from `skills/sign-gate/SKILL.md` at the pinned commit (W2-06), since `delivery-contract.yaml` at rc.1 does not carry them.
+- The sweep journey (unguarded merge detected and reverted) merges as App `mandate-lab` (5832212), the only bypass actor KD added to `sdd-governed` on the sandbox repos; a Launchpad re-apply removes it.
+
 ## 9. WorkManifest
 
 ```yaml
