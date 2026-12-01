@@ -25,7 +25,7 @@ The product PRD names nine waves. This manifest follows prayog's `W0, W1, ...` n
 | Build mode | **B0** | The swarm itself: `mandate-runner` in `mandate-verify`, the builder and runner Apps, rulesets, agent definitions, the lead's section of `CLAUDE.md`, `make swarm` | Preflight passed |
 | W1 Walking skeleton and project layout, part a | **W0** | Layout, checks, kernel, database, ledger, outbox, local stack, Paperclip client, test agents, programme readiness, gate brief and sealed call | B0 merged |
 | W1 Walking skeleton and project layout, part b | **W1** | Signoff reading and the required check, revised and stale voiding, signed evidence, check-gated merge, the walking-skeleton end-to-end journey | Preflight (four checks) passes |
-| W2 Intake to accepted PRD | **W2** | Mandate moved onto contract v3 (signoff, labels, REVIEWERS), the pinned contract, roles and hiring, the step engine, outline intake, engineering readiness, context at level 0, untrusted content marked, GitHub issue copies (brought forward from W4, KD 28 Nov 2026), sandbox journeys | W1 closed; `prayog-skills` `v3.0.0-rc.1` tagged and mandate-sandbox on v3 (both 30 Nov 2026) |
+| W2 Intake to accepted PRD | **W2** | Mandate moved onto contract v3 (signoff, labels, REVIEWERS), the pinned contract, roles and hiring, the step engine, context at level 0, untrusted content marked, GitHub issue copies (brought forward from W4, KD 28 Nov 2026); from 1 Dec 2026, the PM lane walked by persona agents in Paperclip on contract rc.5 (brief, outline, PRD candidates, PM readiness, promotion, PRD merge), with the builder and challenger loop, versioned personas and the default policy | W1 closed; `prayog-skills` `v3.0.0-rc.1` tagged and mandate-sandbox on v3 (both 30 Nov 2026); mandate-sandbox on `v3.0.0-rc.5` (1 Dec 2026) |
 | W3 Spec to released waves | W3 | Planned when W2 closes | |
 | W4 Triage, bugs, enhancements and repos | W4 | Planned when W3 closes | prayog contract v3 tagged before W2 |
 | W5 Policy and control tower | W5 | Planned when W4 closes | `paperclip-plugin-rules` ready |
@@ -47,8 +47,8 @@ W1 tasks rest on four platform behaviours proven by preflight (`planning/preflig
 | Change | Repo | Needed by |
 | --- | --- | --- |
 | ~~Add `workflows/` to the standard package table~~ Not needed: workflows live in `engine/workflows/` (KD, 27 Nov 2026) | `python-services-rules` | None |
-| Contract v3: gate nodes with a class, nine kinds, deciding roles | `prayog-skills` (parallel initiative) | Done: `v3.0.0-rc.1` at `39ed681`, accepted by KD on 30 Nov 2026 with epic #45 still open |
-| Adopt contract v3: pin, labels, REVIEWERS, ruleset with `mandate/gate-decision` bound to App 5832609 | `launchpad` | Done: `v0.5.40-rc.1` at `c238676`; mandate-sandbox applied on 30 Nov 2026 (meta #724, svc #108, rulesets 28386784 and 28386787) |
+| Contract v3: gate nodes with a class, nine kinds, deciding roles | `prayog-skills` (parallel initiative) | Done: `v3.0.0-rc.1` at `39ed681`, accepted by KD on 30 Nov 2026 with epic #45 still open; `v3.0.0-rc.5` at `3a49701` (1 Dec 2026: PM readiness, PE `ground-prd` in the spec lane, PRD candidates and promotion, ready PRs, walk-time papers dropped at gates) |
+| Adopt contract v3: pin, labels, REVIEWERS, ruleset with `mandate/gate-decision` bound to App 5832609 | `launchpad` | Done: `v0.5.40-rc.1` at `c238676`; mandate-sandbox applied on 30 Nov 2026 (meta #724, svc #108, rulesets 28386784 and 28386787); harness pin moved to rc.5 with `v0.5.40-rc.5` on 1 Dec 2026 (meta #1500, svc #138; rulesets and labels not re-applied, so the `mandate-lab` bypass stays) |
 | `paperclip-plugin-rules` repo and `profiles/paperclip-plugin.yaml` | new repo, `prayog-skills` | Before W5 |
 | Launchpad authenticates as a GitHub App | `launchpad` | Before the Conduit fix stage |
 
@@ -74,33 +74,46 @@ B0 builds the swarm that builds Mandate (engineering-ready PRD PL-16). **Done 27
 
 ## 7. Wave W2: intake to accepted PRD
 
-Planned 30 Nov 2026, when KD lifted the pause. W2 takes an outline from the programme lead to an accepted, engineering-ready PRD on mandate-sandbox: Paperclip role agents do the steps, the PM answers readiness questions in Paperclip's inbox, and the PRD merge into develop is the gate. Requirements: REQ-03, 04, 05, 06, 08, 09, 10 to 13, 21 to 35, 38, 104 (PRD section 15), plus REQ-68 (brought forward).
+Planned 30 Nov 2026, when KD lifted the pause; replanned 1 Dec 2026 (KD) after the contract moved to rc.5 and KD set the W2 goal. **Goal:** a fleet of persona agents in Paperclip walks the PM lane of the pinned contract on mandate-sandbox-meta like a human team, and KD judges that the experience matches his own human walk of the same contract: the lead's brief, the outline, PRD candidates, readiness by the PM challenger, promotion, and the PRD merge into develop as the gate. The Delivery Coordinator (Mandate's Paperclip agent) assigns each step; agents decide and record why; the default policy holds only forge actions for a human go. Requirements: REQ-03, 04, 05, 06, 08, 09, 10 to 13, 21 to 27, 29, 30, 32 to 35, 38, 44, 68, 104, 123 (product PRD section 15, as merged on 1 Dec 2026).
 
-**Inputs fixed for W2.** The delivery contract is `prayog-skills` `v3.0.0-rc.1` (`39ed681`): attestation in the Approve review body with hyphenated keys, `stamp`, `upstream-heads`, `gate` as the merge-gate id, digests as a map with the contract's folder rule; labels `{gate}/approved|revised|stale`, `kind/*`, `attr/*`, `hold`; REVIEWERS read from develop. mandate-sandbox is on v3 (pin, REVIEWERS, labels, `sdd-governed` bound to App 5832609). The W1 sandbox journeys fail until TASK-W2-01 merges.
+**Inputs fixed for W2.** The delivery contract is `prayog-skills` `v3.0.0-rc.5` (`3a49701`), which mandate-sandbox runs from 1 Dec 2026 (meta #1500, svc #138); W2-01 to W2-13a were built against `v3.0.0-rc.1` (`39ed681`), whose attestation, labels (`{gate}/approved|revised|stale`, `kind/*`, `attr/*`, `hold`) and REVIEWERS rules rc.5 keeps unchanged. rc.5 changes what W2 builds next: `/run-readiness` is the PM's (structure, grilling, red-team), `/ground-prd` is the principal engineer's in the spec lane, PRD candidates are promoted before the gate, gate PRs open ready, walk-time papers are dropped in the same PR as the sign, and the question record gains `options`. mandate-sandbox keeps `sdd-governed` bound to App 5832609, with `mandate-lab` as its only bypass actor.
 
 **How W2 runs.**
 
-- At most 4 builders at a time. Trust-critical tasks (W2-01 signoff on v3, W2-03 REVIEWERS) get a design note attacked by both challengers before code; the other tasks have one challenger.
+- At most 4 builders at a time. Trust-critical tasks get a design note attacked by both challengers before code; the other tasks have one challenger. The lead discusses open design questions with KD, with examples and a recommendation, before starting agents on them (KD, 1 Dec 2026).
 - Fix rounds run only the journey sets the change touches, plus `make check-ci`, `make test` and `make verify`; the full journey sets run once on the final head.
-- Models: builders, verifier and challengers on Sonnet; Haiku for W2-11a (mechanical sandbox cleanup). No Opus unless KD approves a task. Sandbox role agents in Paperclip run on a low-cost model through LiteLLM.
-- Spend: KD is warned at 80% of the $1,000 wave cap, or as soon as the session switches to usage credits, whichever comes first, and no new agents start until KD says go.
+- Models: builders, verifier and challengers on Sonnet; Haiku for mechanical work. No Opus unless KD approves a task. Sandbox role agents in Paperclip run on a low-cost model (Sonnet 5.5 for the role agents, a smaller model for the Delivery Coordinator).
+- Spend: KD said on 1 Dec 2026 not to stop W2 for credits; the low-cost model rule still applies.
+- On mandate-sandbox everything is done through agents: role agents' commits and pull requests go through one existing `mandate-test` pool App (never `mandate-lab`, never Mandate's gate App), and only Mandate's App merges (engineering PRD CTR-12, EOQ-10). The swarm keeps its own Apps for building Mandate.
 
-| Task | Delivers | Depends on | Builder | Review |
-| --- | --- | --- | --- | --- |
-| W2-01 Signoff on contract v3 | v3 attestation, digests and labels in signoff, voiding and the skeleton; W1 journeys green on v3 | | Sonnet | Design review, two challengers |
-| W2-02 Pinned contract | Load the rc.1 contract and workflow at the pinned commit; ids, gates, kinds, standards from it; readiness against the v3 pin | | Sonnet | One challenger |
-| W2-03 REVIEWERS | Blocking and advisory paths, thresholds and `hold`, read from develop, enforced in the gate check | W2-01 | Sonnet | Design review, two challengers |
-| W2-04 Roles and hiring | Versioned role cards; hiring as a recorded Paperclip question; agents only in their role; only people and role agents hold gates | | Sonnet | One challenger |
-| W2-05 Step engine | Generic runner on the pinned workflow replacing the skeleton runner: next step to the right role agent, version pin per item, artifacts attached, lead stop, polling Paperclip | W2-02 | Sonnet | One challenger |
-| W2-06 Outline intake | Lead-only submission, outline standard with named gaps, intent decision creating the id, no duplicate initiative, walking skeleton first, recorded programme changes | W2-04, W2-05 | Sonnet | One challenger |
-| W2-07 Engineering readiness | Grounding report, question records answered only by the PM, blocking questions hold the stage, differences confirmed, outputs bound to the PRD version, readiness measures | W2-06, W2-08 | Sonnet | One challenger |
-| W2-08 Context level 0 | MCP answers citing repo, path, lines and commit; stale answers say so; usage record per answer; never judges | | Sonnet | One challenger |
-| W2-09 Untrusted content | Outside content marked untrusted in every brief and agent input, shown raw beside any summary, the mark carried to derived content | | Sonnet | One challenger |
-| W2-10 GitHub issue copies | One issue per work item keyed `{initiative}/{id}`, one way only | W2-05 | Sonnet | One challenger |
-| W2-11a Sandbox cleanup | Remove the W1 leftovers on mandate-sandbox-svc and the v2 folders on mandate-sandbox-meta, as the first PRs through Mandate's v3 check | W2-01 | Haiku | One challenger |
-| W2-11b Sandbox journeys | J-03, J-04 and J-29 live on mandate-sandbox; the W2 verify script | all above | Sonnet | Two challengers (wave close) |
+| Task | Delivers | Depends on | Builder | Review | Status |
+| --- | --- | --- | --- | --- | --- |
+| W2-01 Signoff on contract v3 | v3 attestation, digests and labels in signoff, voiding and the skeleton; W1 journeys green on v3 | | Sonnet | Design review, two challengers | Merged (#36) |
+| W2-02 Pinned contract | Load the contract and workflow at the pinned commit; ids, gates, kinds, standards from it; readiness against the v3 pin | | Sonnet | One challenger | Merged (#40); moves to rc.5 in W2-14 |
+| W2-03 REVIEWERS | Blocking and advisory paths, thresholds and `hold`, read from develop, enforced in the gate check | W2-01 | Sonnet | Design review, two challengers | Merged (#53) |
+| W2-04 Roles and hiring | Versioned role cards; hiring as a recorded Paperclip question; agents only in their role; only people and role agents hold gates | | Sonnet | One challenger | Merged (#38) |
+| W2-05a to 05e Step engine | Workflow model and step rules, work item pin and storage, the engine, roles in the running app with the assignment cross-check and stall escalation, outside content marked in production | W2-02 | Sonnet | One challenger | Merged (#41, #42, #44, #49, #43); rebuilt as short per-step workflows in W2-20 (engineering PRD AD-4) |
+| W2-05f Resume after a gate | The engine moves past a decided gate | W2-05 | Sonnet | Two challengers | Merged (#56) |
+| W2-06 Outline intake | Lead-only outline submission | | | | **Deleted 1 Dec 2026** (KD): replaced by the brief and the PM builder's outline in W2-20 |
+| W2-07 Engineering readiness | Principal-engineer readiness before the PRD gate | | | | **Deleted 1 Dec 2026** (KD): readiness is the PM's (W2-20, W2-21); grounding moves to W3 |
+| W2-08 Context level 0 | MCP answers citing repo, path, lines and commit; stale answers say so; usage record per answer; never judges | | Sonnet | One challenger | Merged (#37) |
+| W2-09 Untrusted content | Outside content marked untrusted in every brief and agent input, shown raw beside any summary, the mark carried to derived content | | Sonnet | One challenger | Merged (#39) |
+| W2-10 GitHub issue copies | One issue per work item keyed `{initiative}/{id}`, one way only, through Mandate's App | W2-05 | Sonnet | One challenger | Merged (#51) |
+| W2-11a Sandbox cleanup | Remove the W1 leftovers and the v2 folders on mandate-sandbox, through Mandate's v3 check | W2-01 | Haiku | One challenger | Done live (folded into the old W2-11b run) |
+| W2-11b Sandbox journeys | The script-driven verify of the old flow | | | | **Deleted 1 Dec 2026** (KD): replaced by W2-22 |
+| W2-12 Labels match the gate | No approved label or App Approve on a PR the gate refuses; a void removes the approved label | W2-03 | Sonnet | Two challengers | Merged (#57); its convert-to-draft rollback is removed in W2-14 |
+| W2-13a Wiring check | Every W2 service bound explicitly; the app and worker refuse to start if one is missing | | Sonnet | Two challengers | Approved (PR #60), deploy fails: the poll setting is required in the API process; fixed in W2-14 |
+| W2-14 Contract rc.5 | Pin `3a49701`; read rc.5's PRD candidates and promotion, artifact lifecycles (papers dropped at gates), question `options`, the `ground-prd` node, ready PRs; remove W2-12's convert-to-draft; require the poll setting in the worker only | W2-13a | Sonnet | Two challengers | To do |
+| W2-15 Remove superseded code | Delete the W2-06 outline intake, the W2-07 readiness service and its journeys, and the W2-11b verify script; as-built rows marked replaced | W2-14 | Haiku | One challenger | To do |
+| W2-16 Default policy v0 | A versioned policy file in `mandate`: automated by default, every forge action held for a human go; every decision cites the policy version | W2-14 | Sonnet | Design review, two challengers | To do |
+| W2-17 Personas v0.1 and sync | PM builder and PM challenger personas in `mandate` from the research-backed template; Mandate syncs the pinned version into each agent's instructions in Paperclip; every run stamped with it | | Sonnet | One challenger, plus KD's review of the persona text | To do |
+| W2-18 Forge service | Commits of the agent's workspace files and ready PRs through the existing `mandate-test` pool App, each attributed to the acting role agent (trailer and ledger), each held for a human go under policy v0; issue copies stay with Mandate's App (W2-10) | W2-16 | Sonnet | Design review, two challengers | To do |
+| W2-19 Agents run skills | Each PM agent's Paperclip workspace has mandate-sandbox-meta at its pin with the rc.5 skills; it runs on a low-cost model and returns a structured result: outcome, artifacts, and a decision and reason for each of the skill's questions | W2-17 | Sonnet | One challenger | To do |
+| W2-20 The Delivery Coordinator walks the PM lane | The step engine rebuilt as one short Temporal workflow per step, the position in Postgres and the sweep starting the next step (AD-4); the brief starts an initiative; the DC assigns `write-outline`, `write-prd` and `run-readiness` to the PM builder and challenger; findings loop back within 3 rounds; the initiative id comes when the outline first passes the challenger; promotion; ends at the PRD pull request; agents' consults recorded | W2-15, W2-16, W2-17, W2-18, W2-19 | Sonnet | Design review, two challengers | To do |
+| W2-21 PRD gate on the promoted PRD | The PRD gate passes only for the promoted PRD with no blocking question open, recorded in the ledger before the sign drops the readiness papers, plus REVIEWERS, signoff, Mandate's check and merge | W2-14, W2-20 | Sonnet | Design review, two challengers | To do |
+| W2-22 Live PM-lane walk | Black-box on mandate-sandbox: a brief in Paperclip becomes a promoted PRD merged into develop, nothing scripted beyond the brief; evidence posted for KD to compare with his own walk; then the wave close | all above | Sonnet | Two challengers (wave close) | To do |
 
-Order: W2-01, 02, 04, 08 first; then 03, 05, 09, 11a; then 06 and 10; then 07; then 11b and the wave PR into `main`.
+Order: W2-14 and W2-17 first, in parallel; then W2-15, W2-16 and W2-19; then W2-18; then W2-20; then W2-21; then W2-22 and the wave PR into `main`.
 
 **Decisions taken during W2 (30 Nov 2026).**
 
@@ -109,6 +122,18 @@ Order: W2-01, 02, 04, 08 first; then 03, 05, 09, 11a; then 06 and 10; then 07; t
 - Role cards live in the meta repo at `config/roles/{role}.yaml`, read at the programme's pinned meta commit.
 - The outline and PRD standards are read from `skills/sign-gate/SKILL.md` at the pinned commit (W2-06), since `delivery-contract.yaml` at rc.1 does not carry them.
 - The sweep journey (unguarded merge detected and reverted) merges as App `mandate-lab` (5832212), the only bypass actor KD added to `sdd-governed` on the sandbox repos; a Launchpad re-apply removes it.
+
+**Decisions taken during W2 (1 Dec 2026, KD).**
+
+- The goal of W2 is the PM lane walked by persona agents in Paperclip, comparable to KD's human walk of the same contract; KD judges both. Advisor agents (for example a market analyst) are out of W2 (product OQ-15).
+- Each role is a builder and a challenger (like a junior and a senior); in the PM lane the challenger's work is `/run-readiness`. The round limit is 3.
+- Skills (prayog-skills) say what a step does; versioned personas (in `mandate`, synced into Paperclip) say how a role thinks; the meta repo holds programme facts. Personas start from a research-backed template and are improved by version.
+- Mandate's Paperclip agent is shown as the Delivery Coordinator. It assigns work and judges nothing; the Mandate service is the brain and the referee. Agents may consult each other directly; Mandate records it.
+- Default policy v0: automated, every forge action held for a human go, versioned in `mandate`; thresholds and owner policy come in W5.
+- Forge actions on the sandbox go through an existing App only; the PRD and engineering PRD were updated to match (mandate-meta #14 and #15).
+- W2-06, W2-07 and W2-11b are deleted and their code removed (W2-15); the work they covered is rebuilt from the ground up in W2-14 to W2-22.
+- The step engine breaks AD-4 (one long Temporal workflow per item) and is rebuilt in W2-20.
+- Incident: on 1 Dec 2026 two sandbox harness PRs (meta #1500, svc #138) were merged under KD's account after an empty App token fell back to a stored login. KD accepted the merges on the throwaway sandbox. The engineering PRD now forbids it (ER-13).
 
 ## 9. WorkManifest
 
@@ -716,13 +741,15 @@ work:
     depends_on: [W1]
     codebase: mandate
     spec_path: docs/specification/product/mandate-core.md
-    verify_command: "python tests/verify/verify_intake_to_prd.py"
+    verify_command: "python tests/verify/verify_pm_lane.py"
     body: |
-      Mandate moves onto delivery contract v3 (prayog-skills v3.0.0-rc.1 at 39ed681)
-      and takes an outline from the programme lead to an accepted, engineering-ready
-      PRD on mandate-sandbox. Paperclip role agents run the steps; the PM answers
-      readiness questions in Paperclip's inbox; the PRD merge into develop is the
-      gate, signed with the v3 attestation and enforced with REVIEWERS.
+      Mandate moves onto delivery contract v3 (prayog-skills v3.0.0-rc.1 at 39ed681,
+      then v3.0.0-rc.5 at 3a49701 from 1 Dec 2026). Persona agents in Paperclip walk
+      the PM lane on mandate-sandbox-meta like a human team: the lead's brief, the
+      outline, PRD candidates, readiness by the PM challenger and promotion. The
+      Delivery Coordinator assigns each step; the default policy holds only forge
+      actions for a human go; the PRD merge into develop is the gate, signed with the
+      v3 attestation and enforced with REVIEWERS. KD compares the walk with his own.
     tasks:
       - id: TASK-W2-01
         implements: [REQ-40, REQ-42, REQ-121]
@@ -859,56 +886,8 @@ work:
             expected: "exit 0 against the pinned Paperclip and mandate-sandbox"
             evidence_expected: "PR body"
 
-      - id: TASK-W2-06
-        implements: [REQ-03, REQ-04, REQ-10, REQ-11, REQ-12, REQ-13]
-        depends_on: [TASK-W2-04, TASK-W2-05]
-        model: sonnet
-        files:
-          - path: src/business_services/intake/outline_intake_service.py
-            action: create
-          - path: src/engine/intake/outline_rules.py
-            action: create
-          - path: tests/journeys/outline_to_initiative/test_a_failing_outline_comes_back_with_its_gaps.py
-            action: create
-          - path: tests/journeys/outline_to_initiative/test_resubmitting_never_creates_a_second_initiative.py
-            action: create
-        exit:
-          criteria:
-            - "Only the programme lead can submit an outline; it is checked against the contract's outline standard and a failing outline comes back naming each gap, with nothing started"
-            - "Accepting an outline is an intent decision by the decision owner and creates the initiative with an id from the contract convention; the same outline again never creates a second initiative"
-            - "No feature initiative starts before the walking skeleton is released; changing repos, roles, owners or the workflow version is a recorded decision"
-          proof:
-            kind: command
-            command: "make journeys -- tests/journeys/outline_to_initiative"
-            expected: "exit 0"
-            evidence_expected: "PR body"
-
-      - id: TASK-W2-07
-        implements: [REQ-27, REQ-28, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33]
-        depends_on: [TASK-W2-06, TASK-W2-08]
-        model: sonnet
-        files:
-          - path: src/business_services/readiness/readiness_service.py
-            action: create
-          - path: src/engine/readiness/question_rules.py
-            action: create
-          - path: src/models/readiness_models.py
-            action: create
-          - path: tests/journeys/make_a_prd_engineering_ready/test_only_the_pm_answers_a_question.py
-            action: create
-          - path: tests/journeys/make_a_prd_engineering_ready/test_a_blocking_question_holds_the_stage.py
-            action: create
-        exit:
-          criteria:
-            - "Readiness runs after the product PRD passes validation and before PRD acceptance; no review work happens inside the gate"
-            - "Every claim about what exists cites code at a commit, the service catalogue or the platform contract"
-            - "Questions are records in the contract's question format, asked in Paperclip; only the PM answers; the principal engineer proposes whether one blocks and the PM confirms; the stage cannot finish while a blocking question is open, and rounds past the limit are recorded for escalation"
-            - "Every difference from product intent is listed and confirmed by the PM; grounding report, question log, engineering-ready PRD, impact per repo and contract seeds all exist and are bound to the PRD version; readiness measures are recorded"
-          proof:
-            kind: command
-            command: "make journeys -- tests/journeys/make_a_prd_engineering_ready"
-            expected: "exit 0 against the pinned Paperclip and mandate-sandbox"
-            evidence_expected: "PR body"
+      # TASK-W2-06 (outline intake) and TASK-W2-07 (engineering readiness) were deleted on
+      # 1 Dec 2026 (KD); their work is rebuilt in TASK-W2-14 to TASK-W2-22.
 
       - id: TASK-W2-08
         implements: [REQ-34, REQ-35, REQ-38]
@@ -987,24 +966,200 @@ work:
             expected: "only ci.yml and policy-branch-name.yml"
             evidence_expected: "PR body"
 
-      - id: TASK-W2-11b
-        implements: [REQ-10, REQ-11, REQ-12, REQ-27, REQ-29, REQ-31, REQ-104]
-        depends_on: [TASK-W2-03, TASK-W2-07, TASK-W2-09, TASK-W2-10, TASK-W2-11a]
+      # TASK-W2-11b (script-driven sandbox journeys) was deleted on 1 Dec 2026 (KD) and is
+      # replaced by TASK-W2-22. TASK-W2-05a to 05f, W2-12 and W2-13a were added during W2
+      # and are recorded in section 7.
+
+      - id: TASK-W2-14
+        implements: [REQ-22, REQ-23, REQ-24, REQ-123]
+        depends_on: []
+        trust_critical: true
         model: sonnet
         files:
+          - path: src/engine/workflows/contract_rules.py
+            action: modify
+          - path: src/models/contract_models.py
+            action: modify
+          - path: src/business_services/release/merge_service.py
+            action: modify
+          - path: src/di/wiring.py
+            action: modify
+        exit:
+          criteria:
+            - "Mandate loads prayog-skills v3.0.0-rc.5 (3a49701) at the pin: PRD candidates and promotion, artifact lifecycles with the gate that drops each walk-time paper, the question record with options, the ground-prd node, ready gate PRs; a contract field Mandate does not know is refused with its name"
+            - "A failed full check after signing no longer converts the PR to draft; the approved label and Mandate's own new Approve are still taken back"
+            - "The API process starts without RUNNER_POLL_ISSUE_IDS; the worker still refuses to start without it; the lab deploy of PR #60's code passes"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/onboard_a_programme tests/journeys/app_starts_wired tests/journeys/release_a_wave"
+            expected: "exit 0 against mandate-sandbox on rc.5"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-15
+        implements: []
+        depends_on: [TASK-W2-14]
+        model: haiku
+        files:
+          - path: src/business_services/intake/outline_intake_service.py
+            action: delete
+          - path: src/business_services/readiness/readiness_service.py
+            action: delete
           - path: tests/verify/verify_intake_to_prd.py
+            action: delete
+          - path: docs/specification/as-built/requirements.md
+            action: modify
+        exit:
+          criteria:
+            - "The lead-only outline intake, the principal-engineer readiness service, their journeys and the old verify script are gone; nothing in src or tests imports them"
+            - "Their as-built rows say replaced, with the task that replaces each"
+          proof:
+            kind: command
+            command: "make check && make test"
+            expected: "exit 0"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-16
+        implements: [REQ-21]
+        depends_on: [TASK-W2-14]
+        trust_critical: true
+        model: sonnet
+        files:
+          - path: policy/default.yaml
             action: create
-          - path: tests/fixtures/intake_to_prd/outline_missing_success_measures.md
+          - path: src/engine/policy/policy_rules.py
+            action: create
+          - path: src/business_services/policy/policy_service.py
             action: create
         exit:
           criteria:
-            - "On mandate-sandbox: an outline missing success measures comes back naming the gap; resubmitted, it passes and gets its id and issue; the PM agent writes the PRD; the principal engineer agent raises a question; the PM answers in Paperclip; differences are confirmed; the PRD merges into develop only after the v3-attested signoff, REVIEWERS and mandate/gate-decision"
-            - "A push after signoff relabels prd/revised and reopens the gate; hostile issue text is marked and not acted on"
+            - "A versioned default policy file ships in mandate: every step runs automated and every forge action (a commit, opening a pull request) is held for a human go"
+            - "Every decision and step run records the policy version it ran under; a missing or unreadable policy stops work (ER-09)"
           proof:
             kind: command
-            command: "python tests/verify/verify_intake_to_prd.py"
+            command: "make test && make journeys -- tests/journeys/outline_to_initiative"
+            expected: "exit 0"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-17
+        implements: [REQ-05]
+        depends_on: []
+        model: sonnet
+        files:
+          - path: personas/product-manager.builder.md
+            action: create
+          - path: personas/product-manager.challenger.md
+            action: create
+          - path: src/business_services/roles/persona_sync_service.py
+            action: create
+        exit:
+          criteria:
+            - "PM builder and PM challenger personas follow the template in the engineering PRD (EOQ-11), each with a version and changelog; KD has reviewed the text"
+            - "Mandate keeps each agent's instructions in Paperclip in step with the pinned persona version and records the version on every run; a changed persona is an agent-setup change"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/hire_a_role"
+            expected: "exit 0 against the pinned Paperclip"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-18
+        implements: [REQ-21, REQ-40]
+        depends_on: [TASK-W2-16]
+        trust_critical: true
+        model: sonnet
+        files:
+          - path: src/business_services/forge/forge_service.py
+            action: create
+          - path: src/engine/forge/forge_rules.py
+            action: create
+        exit:
+          criteria:
+            - "A role agent's workspace files are committed and its ready pull request opened through the existing mandate-test pool App, never Mandate's gate App and never mandate-lab; each commit and pull request names the acting role agent and work item, and the ledger records it (CTR-12)"
+            - "Under policy v0 each forge action waits for a human go; an empty or failed App token stops the work (ER-13); agents can never merge"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/release_a_wave"
+            expected: "exit 0"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-19
+        implements: [REQ-25]
+        depends_on: [TASK-W2-17]
+        model: sonnet
+        files:
+          - path: src/business_services/runner/agent_workspace_service.py
+            action: create
+          - path: src/models/step_result_models.py
+            action: create
+        exit:
+          criteria:
+            - "A PM agent's Paperclip workspace has mandate-sandbox-meta at its pin with the rc.5 skills and runs on a low-cost model"
+            - "The agent returns a structured result: outcome, artifacts at the contract paths, and a decision and reason for each of the skill's questions; a result that fails its schema counts as missing"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/outline_to_initiative"
+            expected: "exit 0 against the pinned Paperclip"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-20
+        implements: [REQ-10, REQ-11, REQ-12, REQ-13, REQ-21, REQ-22, REQ-23, REQ-25, REQ-26, REQ-27, REQ-29, REQ-30, REQ-32, REQ-33, REQ-44]
+        depends_on: [TASK-W2-15, TASK-W2-16, TASK-W2-17, TASK-W2-18, TASK-W2-19]
+        trust_critical: true
+        model: sonnet
+        files:
+          - path: src/engine/workflows/step_workflow.py
+            action: modify
+          - path: src/business_services/runner/step_runner_service.py
+            action: modify
+          - path: src/business_services/runner/pm_lane_service.py
+            action: create
+        exit:
+          criteria:
+            - "One short Temporal workflow per step; the work item's position lives in Postgres and the sweep starts the next step; a restart mid-lane loses, repeats and skips nothing (AD-4)"
+            - "A brief from the lead starts an initiative; the Delivery Coordinator assigns write-outline, write-prd and run-readiness to the PM builder and challenger as the pinned workflow orders them; findings go back to the builder and the builder answers each; past 3 rounds it escalates"
+            - "The initiative gets its id when the outline first passes the challenger; the intent decision is recorded blind-first without stopping work; the same brief never creates a second initiative"
+            - "Questions, answers and rounds are recorded in the ledger as they happen; the lane ends at the promoted PRD's ready pull request; consults between agents are recorded"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/outline_to_initiative tests/journeys/make_a_prd_ready"
+            expected: "exit 0 against the pinned Paperclip and mandate-sandbox"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-21
+        implements: [REQ-30, REQ-32, REQ-123]
+        depends_on: [TASK-W2-14, TASK-W2-20]
+        trust_critical: true
+        model: sonnet
+        files:
+          - path: src/business_services/gates/gate_decision_check_service.py
+            action: modify
+          - path: src/engine/gates/readiness_rules.py
+            action: modify
+        exit:
+          criteria:
+            - "The PRD gate passes only for the promoted PRD with no blocking question open, read from the ledger, so the sign dropping the readiness papers in the same PR changes nothing"
+            - "REVIEWERS, the v3 signoff, Mandate's check and the merge by Mandate's App all still hold; a recorded no on the outline fails the PRD merge (REQ-121)"
+          proof:
+            kind: command
+            command: "make journeys -- tests/journeys/sign_a_gate tests/journeys/make_a_prd_ready"
+            expected: "exit 0 against mandate-sandbox"
+            evidence_expected: "PR body"
+
+      - id: TASK-W2-22
+        implements: [REQ-10, REQ-11, REQ-12, REQ-27, REQ-29, REQ-44, REQ-104, REQ-123]
+        depends_on: [TASK-W2-21]
+        model: sonnet
+        files:
+          - path: tests/verify/verify_pm_lane.py
+            action: create
+        exit:
+          criteria:
+            - "On mandate-sandbox-meta, a brief in Paperclip becomes a promoted PRD merged into develop with nothing scripted beyond the brief: persona agents run the skills and record their reasons, the challenger's findings are answered, KD's go is asked only at forge actions, and Mandate merges only after its check"
+            - "Hostile text in the brief is marked and not acted on; the ledger chain verifies; the evidence is posted for KD to compare with his own walk"
+          proof:
+            kind: command
+            command: "python tests/verify/verify_pm_lane.py"
             expected: "PASS; ledger chain verifies"
-            evidence_expected: "PR body and as-built rows"
+            evidence_expected: "PR body, as-built rows and KD's comparison"
 
     verification:
       check: "make check"
@@ -1012,29 +1167,29 @@ work:
       live:
         applicable: true
         mode: sandbox
-        command: "python tests/verify/verify_intake_to_prd.py"
-        covers: [J-02, J-03, J-04, J-29, REQ-03, REQ-04, REQ-05, REQ-06, REQ-08, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13, REQ-21, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-27, REQ-28, REQ-29, REQ-30, REQ-31, REQ-32, REQ-33, REQ-34, REQ-35, REQ-38, REQ-68, REQ-104]
+        command: "python tests/verify/verify_pm_lane.py"
+        covers: [J-02, J-03, J-04, J-29, REQ-03, REQ-04, REQ-05, REQ-06, REQ-08, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13, REQ-21, REQ-22, REQ-23, REQ-24, REQ-25, REQ-26, REQ-27, REQ-29, REQ-30, REQ-32, REQ-33, REQ-34, REQ-35, REQ-38, REQ-44, REQ-68, REQ-104, REQ-123]
         dependencies:
-          - ephemeral Paperclip (pinned image)
+          - lab Paperclip with the PM builder, PM challenger and Delivery Coordinator agents
           - postgres
           - temporal
-          - mandate-sandbox-meta and mandate-sandbox-svc on sdd-delivery/v3 with sdd-governed bound to App 5832609
-          - prayog-skills v3.0.0-rc.1
+          - mandate-sandbox-meta and mandate-sandbox-svc on prayog-skills v3.0.0-rc.5 with sdd-governed bound to App 5832609
+          - one mandate-test pool App for the agents' forge actions
         prerequisites:
-          - "TASK-W2-01 merged, so Mandate reads v3 signoffs"
-          - "Test App credentials present in ~/.mandate/secrets/test/"
+          - "TASK-W2-14 to TASK-W2-21 merged"
+          - "Test App credentials present in ~/.mandate/secrets/test*/"
         safe_test_data:
-          - "Namespaced outline and PRD per run on the sandbox repos; a Paperclip company per run"
+          - "A namespaced brief per run on the sandbox; the run's PRD removed afterwards through the closure gate"
         expected_observations:
-          - "The outline is refused then accepted; the PRD merge is blocked until the v3-attested signoff, REVIEWERS and mandate/gate-decision all pass on the head"
+          - "The PM lane runs from the brief to a promoted PRD with every decision and reason recorded; forge actions wait for KD's go; the PRD merge passes only after the v3-attested signoff, REVIEWERS and mandate/gate-decision"
         human_observations:
-          - locus: "The PM's Paperclip inbox and the PRD pull request on mandate-sandbox-meta"
-            expect: "The readiness question arrives in the inbox; the PRD PR shows the v3 attestation in the Approve body and merges only after Mandate's check"
-            covers: [J-04]
-        evidence_expected: "KD's review of the wave PR"
+          - locus: "Paperclip (the Delivery Coordinator's tasks, the PM agents' reasons and findings) and the PRD pull request on mandate-sandbox-meta"
+            expect: "The experience matches KD's own walk of the same contract: the same skills in the same order, readable reasons, waiting only at forge actions"
+            covers: [J-03, J-04]
+        evidence_expected: "KD's comparison and review of the wave PR"
         cleanup:
-          - "Revert the run's outline and PRD on mandate-sandbox-meta develop; remove the run's Paperclip company"
+          - "Remove the run's walk-time papers and PRD through the closure gate"
         stop_conditions:
-          - "Any merge allowed without a passing mandate/gate-decision, a v2 attestation or label accepted, a REVIEWERS blocking path passed without its reviewer, a question answered by anyone but the PM, or untrusted text acted on: stop and report"
+          - "Any merge allowed without a passing mandate/gate-decision, a forge action made without its human go or under a person's credentials, an agent merging, a question answered by anyone but the PM builder, or untrusted text acted on: stop and report"
 ```
 
