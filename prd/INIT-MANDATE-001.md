@@ -207,7 +207,7 @@ Each requirement is something a user can observe. The engineering-ready PRD keep
 | REQ-10 | An initiative starts only from a brief given by the programme lead; the PM builder writes the outline from that brief and records why it answered each of the skill's questions as it did | J-03 |
 | REQ-11 | Every outline is challenged by the PM challenger against the outline standard; a failing outline goes back to the builder with its named gaps, within the round limit, and nothing starts until it passes | J-03 |
 | REQ-12 | Accepting an outline is an intent decision by the decision owner and creates the initiative with an id from the contract convention | J-03 |
-| REQ-13 | Submitting the same outline again never creates a second initiative | J-03 |
+| REQ-13 | Giving the same brief again, or resubmitting the same outline, never creates a second initiative | J-03 |
 
 ### CAP-04 Kinds and triage
 
@@ -239,9 +239,9 @@ PRD readiness (before PRD acceptance) is the PM's: the challenger runs it on the
 | Id | Requirement | Journeys |
 | --- | --- | --- |
 | REQ-27 | PRD readiness runs after the PM builder writes a PRD candidate and before PRD acceptance; the PM challenger runs it (structure, grilling, red-team) and no review work happens inside the gate | J-04 |
-| REQ-28 | At the start of the spec lane, the principal engineer grounds the accepted PRD against each repo; the grounding report cites code at a commit, the service catalogue or the platform contract for every claim about what already exists, and spec work on a repo waits until its grounding exists | J-05 |
+| REQ-28 | At the start of the spec lane, the principal engineer grounds the accepted PRD against each repo; the grounding report cites code at a commit, the service catalogue or the platform contract for every claim about what already exists; a spec for a repo without its grounding fails Mandate's check at spec sign-off | J-05 |
 | REQ-29 | Product questions are records with question, scenario, example, options, recommendation, raiser, whether it blocks, answer and round. The PM challenger raises them and says whether each blocks; only the PM builder answers, with its reason; questions from grounding go back to the PM the same way | J-04, J-05 |
-| REQ-30 | The PRD cannot be promoted while a blocking question is open; question rounds past the limit escalate | J-04, J-21 |
+| REQ-30 | A PRD with a blocking question still open fails Mandate's check at PRD acceptance; question rounds past the limit escalate | J-04, J-21 |
 | REQ-31 | Every difference between the grounded PRD and product intent found during grounding is listed and confirmed by the PM before spec sign-off | J-05 |
 | REQ-32 | Readiness and grounding facts (questions, answers, rounds, the promoted PRD's version) are recorded in Mandate's ledger when they are produced, so they stay provable after the contract drops those papers from the repo at the gate | J-04, J-05 |
 | REQ-33 | Readiness is measured: question rounds, questions per round, blocking questions, and requirements changed later during spec | J-04, J-25 |
@@ -251,11 +251,11 @@ PRD readiness (before PRD acceptance) is the PM's: the challenger runs it on the
 
 | Id | Requirement | Journeys |
 | --- | --- | --- |
-| REQ-34 | Any agent can ask where a behaviour is implemented, what calls what, which repos a capability touches, whether a requirement already exists, and what crosses a repo boundary; every answer cites files at a commit | J-04, J-05 |
-| REQ-35 | Answers keep up with new commits; an answer read at an older commit says so | J-04 |
+| REQ-34 | Any agent can ask where a behaviour is implemented, what calls what, which repos a capability touches, whether a requirement already exists, and what crosses a repo boundary; every answer cites files at a commit | J-05, J-27 |
+| REQ-35 | Answers keep up with new commits; an answer read at an older commit says so | J-05 |
 | REQ-36 | The context engine is replaceable; each programme's level is policy, and each answer records the engine and level used | J-25 |
 | REQ-37 | Each programme has a grounding evaluation set scoring correctness, completeness, freshness, time and cost; a new engine is replayed against it and released to one programme first | J-25 |
-| REQ-38 | The capability retrieves and cites; it never judges | J-04 |
+| REQ-38 | The capability retrieves and cites; it never judges | J-05 |
 
 ### CAP-08 Gate decisions
 
@@ -292,7 +292,7 @@ PRD readiness (before PRD acceptance) is the PM's: the challenger runs it on the
 
 | Id | Requirement | Journeys |
 | --- | --- | --- |
-| REQ-54 | Every decision records actor, role, rung, options offered, choice, reasons, evidence, target version, and workflow, policy, skill, model and Mandate versions | J-23 |
+| REQ-54 | Every decision records actor, role, rung, options offered, choice, reasons, evidence, target version, and workflow, policy, skill, persona, model and Mandate versions | J-23 |
 | REQ-55 | Ledger entries cannot be changed or deleted; a correction is a new entry referencing the original | J-23 |
 | REQ-56 | Each gate class has an outcome check with a watch period, and the outcome is attached to the decision | J-19 |
 | REQ-57 | Bad outcomes are found by automatic revert detection, issue labels and manual links, and are attached to every decision that let the work through | J-19 |
@@ -685,9 +685,9 @@ Phase 4 (programme two) is a later initiative, built when Mandate's own developm
 | --- | --- | --- | --- |
 | Phase 0 | Preflight on mandate-sandbox; `prayog-skills` contract v3 tagged; OQ-11 to 13 decided | All four preflight checks pass (OQ-01 and OQ-11 to 13 decided 19 Nov; v3 still to be tagged) | None (precondition) |
 | W1 Walking skeleton and project layout | The full project layout (repos, packages and boundaries, plugin, `mandate-context`, Compose stack, schema, CI, central verification workflow, test harness) with gates running through it: a PRD merge and a wave merge into develop, each signed at L0 blind-first on its pull request with the deciding role's call sealed, Mandate's required check allowing the merge, run-signed evidence for the wave, the ledger recording it | Live journey tests pass | REQ-01, 02, 39, 40, 42, 43, 54, 55, 60, 61, 62, 63, 86, 103, 108, 118, 120, 121, 122 |
-| W2 Intake to accepted PRD | The PM lane walked by agents in Paperclip: the brief, the outline, PRD candidates, readiness by the PM challenger and promotion, through to the PRD merge; the builder and challenger loop and versioned personas; the step engine on a pinned workflow; the default policy (automated, holding only forge actions); context at L0; untrusted content marked | As above | REQ-03, 04, 05, 06, 08, 09, 10, 11, 12, 13, 21, 22, 23, 24, 25, 26, 27, 29, 30, 32, 33, 34, 35, 38, 44, 104, 123 |
+| W2 Intake to accepted PRD | The PM lane walked by agents in Paperclip: the brief, the outline, PRD candidates, readiness by the PM challenger and promotion, through to the PRD merge; the builder and challenger loop and versioned personas; the step engine on a pinned workflow; the default policy (automated, holding only forge actions); context at L0; untrusted content marked | As above | REQ-03, 04, 05, 06, 08, 09, 10, 11, 12, 13, 21, 22, 23, 24, 25, 26, 27, 29, 30, 32, 33, 34, 35, 38, 44, 68, 104, 123 |
 | W3 Spec to released waves | Grounding by the principal engineer, protected acceptance tests, failure and flaky handling, platform contract, deployment status; the builder and challenger loop reused in every lane | As above | REQ-28, 31, 41, 59, 64, 65, 67, 72, 78 |
-| W4 Triage, bugs, enhancements and repos | Launchpad intake forms, kind challenge and triage, issue copies, a repo joining through Launchpad | As above | REQ-14, 15, 16, 20, 68, 99, 100, 101 |
+| W4 Triage, bugs, enhancements and repos | Launchpad intake forms, kind challenge and triage, a repo joining through Launchpad | As above | REQ-14, 15, 16, 20, 99, 100, 101 |
 | W5 Policy and control tower | Typed policy and settings page, holds, views, escalation, audit export, daily checkpoint, emergency path | As above | REQ-45, 58, 75, 76, 77, 79, 82, 84, 85, 87, 88, 89, 93, 94, 95, 107, 109, 110, 111 |
 | W6 Earning autonomy | Shadow, outcome checks, automatic promotion, veto windows, demotion, reversal | As above, plus the autonomy simulation | REQ-07, 46, 47, 48, 49, 50, 51, 52, 53, 56, 57, 73, 74, 83, 102, 105, 106, 119 |
 | W7 Breadth | The other six kinds and the four attributes | As above | REQ-17, 18, 19, 66, 70, 71 |
@@ -697,4 +697,4 @@ Phase 4 (programme two) is a later initiative, built when Mandate's own developm
 | Conduit fix stage | Conduit's repos created through Launchpad and delivered by Mandate | Conduit's phase 1 gate; fixes merged | None (exercises the above) |
 | Later: programme two | Mandate's own development joins as the second programme | Phase 4 | REQ-96, 97, 98, 117 |
 
-All 123 requirements are assigned: 119 to the nine waves of INIT-MANDATE-001 (REQ-121 and REQ-122 to W1; REQ-123 to W2) and 4 to programme two (IB-6 A). On 1 Dec 2026 REQ-28 and REQ-31 moved from W2 to W3 with grounding, and REQ-44 moved from W3 to W2 with the builder and challenger loop.
+All 123 requirements are assigned: 119 to the nine waves of INIT-MANDATE-001 (REQ-121 and REQ-122 to W1; REQ-123 to W2) and 4 to programme two (IB-6 A). On 1 Dec 2026 REQ-28 and REQ-31 moved from W2 to W3 with grounding, and REQ-44 moved from W3 to W2 with the builder and challenger loop. REQ-68 (issue copies) moved from W4 to W2 on 28 Nov 2026 (KD).
