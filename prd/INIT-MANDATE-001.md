@@ -50,7 +50,7 @@ Nov 18, 2026 · @kd
 
 | Measure | Why it matters | Target |
 | --- | --- | --- |
-| Required human stops per five-wave initiative | The bottleneck Mandate exists to remove | 20 today; 8 at first release (outline, PRD, spec, five releases); end state zero beyond the stops the owner keeps by policy |
+| Required human stops per five-wave initiative | The bottleneck Mandate exists to remove | 20 today; 7 at first release (PRD, spec, five releases; outline acceptance is a recorded decision that does not stop work); end state zero beyond the stops the owner keeps by policy. The forge holds of the default policy before W5 are a temporary bootstrap, counted separately and not toward this target |
 | Human minutes per initiative | Stops undercount the real load: briefs read, questions answered | Baseline at the walking skeleton, then falling |
 | Gates above L0 | Autonomy earned, not configured | At least 4 gates at L2 or higher within the first 10 initiatives on Conduit, at least 2 of them design or verification gates, if the data supports it |
 | Agreement at blind-first and shadow gates | Whether agent judgement can be trusted | Measured from the first decision |
