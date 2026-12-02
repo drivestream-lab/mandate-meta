@@ -102,15 +102,16 @@ Planned 30 Nov 2026, when KD lifted the pause; replanned 1 Dec 2026 (KD) after t
 | W2-11a Sandbox cleanup | Remove the W1 leftovers and the v2 folders on mandate-sandbox, through Mandate's v3 check | W2-01 | Haiku | One challenger | Done live (folded into the old W2-11b run) |
 | W2-11b Sandbox journeys | The script-driven verify of the old flow | | | | **Deleted 1 Dec 2026** (KD): replaced by W2-22 |
 | W2-12 Labels match the gate | No approved label or App Approve on a PR the gate refuses; a void removes the approved label | W2-03 | Sonnet | Two challengers | Merged (#57); its convert-to-draft rollback is removed in W2-14 |
-| W2-13a Wiring check | Every W2 service bound explicitly; the app and worker refuse to start if one is missing | | Sonnet | Two challengers | Approved (PR #60), deploy fails: the poll setting is required in the API process; fixed in W2-14 |
-| W2-14 Mandate on rc.5 | Pin `3a49701`; read PRD candidates and promotion, artifact lifecycles (papers dropped at gates), question `options`, the `ground-prd` node, ready PRs. PRD gate rule: only the promoted PRD with no blocking question open passes, read from the ledger. Remove W2-12's convert-to-draft; require the poll setting in the worker only (W2-13a deploy). Delete the superseded W2-06 intake, W2-07 readiness and W2-11b verify code; as-built rows marked replaced | W2-13a | Sonnet | One challenger | To do |
-| W2-15, W2-16, W2-19, W2-21 | Folded on 2 Dec 2026 (KD: keep W2 simple): cleanup and the PRD gate rule into W2-14, policy v0 into W2-18, agents running skills into W2-20 | | | | Folded |
+| W2-13a Wiring check | Explicit DI bindings and a start-up wiring check | | Sonnet | One challenger | Closed unmerged (PR #60); its idea is rebuilt in W2-13 |
+| W2-13 Greenfield cleanup | Delete what the new model no longer uses, so W2 builds on a clean base (KD, 2 Dec 2026): the walking-skeleton runner (runner service, `WalkingSkeletonWorkflow`, `GatePollingWorkflow`, skeleton models, the `RUNNER_POLL_ISSUE_IDS` setting, the trusted-skeleton record and `SkeletonExemption`, `readiness_rules`, `verify_walking_skeleton.py`, the walking-skeleton-record journeys, `tests/agents/sandbox_coder.py`); the old step engine (`step_workflow`, `step_runner_service`, `step_rules`, `gate_resume_service`, `temporal_step_starter_service`, `step_models`, engine-specific journeys); the old outline intake (`outline_intake_service`, `outline_rules`, `intake_models`, unused `programme_change_rules`); the old readiness (`readiness_service`, `question_rules`, `readiness_models`, its journeys, `tests/agents/pm_answerer.py`); the old verify scripts (`verify_intake_to_prd.py`, `sandbox_cleanup.py`, `programme_pin.py`). Rebuild explicit DI bindings and the start-up wiring check without the skeleton poll setting. Kept: kernel, ledger, outbox, inbound, gates, release, programmes, roles, assignment watch, contract loader, work-item storage, issue copies, context, untrusted marking, and the gate journeys. As-built rows say replaced and by what | | Sonnet | One challenger | To do |
+| W2-14 Mandate on rc.5 | Pin `3a49701`; read PRD candidates and promotion, artifact lifecycles (papers dropped at gates), question `options`, the `ground-prd` node, ready PRs. PRD gate rule: only the promoted PRD with no blocking question open passes, read from the ledger. Remove W2-12's convert-to-draft | W2-13 | Sonnet | One challenger | To do |
+| W2-15, W2-16, W2-19, W2-21 | Folded on 2 Dec 2026 (KD: keep W2 simple): cleanup into W2-13, the PRD gate rule into W2-14, policy v0 into W2-18, agents running skills into W2-20 | | | | Folded |
 | W2-17 Personas v0.1 and deploy | PM builder and PM challenger `AGENTS.md` in `mandate`, thin (stance and never-rules; the skills hold the procedure); Mandate deploys the pinned version into the two Paperclip agents and stamps it on every run; KD reviews the text first | | Sonnet | One challenger, plus KD's review of the persona text | To do |
 | W2-18 Forge with a human go | Policy v0 as a versioned file with one rule, every forge action waits for a human go; the forge service reads the skill's `handoff.forge`, waits for the go, then commits the allowlisted files and opens the ready PR through the existing `mandate-test` pool App, attributed to the acting agent and recorded; agents hold no credentials and never merge | W2-14 | Sonnet | Design note with KD, one challenger | To do |
 | W2-20 LaneWorkflow running the PM lane | One generic, extensible `LaneWorkflow` that interprets the pinned contract's lane graph by block type (`step`, `review`, `gate`, forge in W2; `parallel` and `loop` in W3), blocks registered as plugins, continue-as-new after every block, position and decisions in Postgres; roles resolved at run time to the hired agent and its persona. On the PM lane: a brief starts an initiative; the Delivery Coordinator assigns `write-outline` and `write-prd` to the builder and `run-readiness` to the challenger; each agent's Paperclip workspace has mandate-sandbox-meta at its pin with the rc.5 skills and returns a structured result with a reason per decision; up to 3 rounds; the initiative id comes when the outline passes the challenger; promotion; forge points through W2-18 | W2-14, W2-17, W2-18 | Sonnet | Design note with KD, one challenger | To do |
 | W2-22 Live PM-lane walk | Black-box on mandate-sandbox: a brief in Paperclip becomes a promoted PRD merged into develop, nothing scripted beyond the brief; evidence posted for KD to compare with his own walk; then the wave close | W2-20 | Sonnet | One challenger (wave close) | To do |
 
-Order: W2-14 and W2-17 first, in parallel; then W2-18; then W2-20; then W2-22 and the wave PR into `main`. A lane is the stretch of the contract graph between two blocking gates; adding steps, agents or skills to a lane is a contract, role-card and persona change, not engine code (KD, 2 Dec 2026).
+Order: W2-13 first; then W2-14 and W2-17, in parallel; then W2-18; then W2-20; then W2-22 and the wave PR into `main`. A lane is the stretch of the contract graph between two blocking gates; adding steps, agents or skills to a lane is a contract, role-card and persona change, not engine code (KD, 2 Dec 2026).
 
 **Decisions taken during W2 (30 Nov 2026).**
 
@@ -967,9 +968,45 @@ work:
       # replaced by TASK-W2-22. TASK-W2-05a to 05f, W2-12 and W2-13a were added during W2
       # and are recorded in section 7.
 
+      - id: TASK-W2-13
+        implements: []
+        depends_on: []
+        model: sonnet
+        files:
+          - path: src/business_services/runner/walking_skeleton_runner_service.py
+            action: delete
+          - path: src/engine/workflows/walking_skeleton_workflow.py
+            action: delete
+          - path: src/engine/workflows/step_workflow.py
+            action: delete
+          - path: src/business_services/runner/step_runner_service.py
+            action: delete
+          - path: src/business_services/runner/gate_resume_service.py
+            action: delete
+          - path: src/business_services/intake/outline_intake_service.py
+            action: delete
+          - path: src/business_services/readiness/readiness_service.py
+            action: delete
+          - path: tests/verify/verify_walking_skeleton.py
+            action: delete
+          - path: tests/verify/verify_intake_to_prd.py
+            action: delete
+          - path: src/di/wiring.py
+            action: create
+        exit:
+          criteria:
+            - "The walking-skeleton runner, the old step engine, the old outline intake, the old readiness, their journeys and test agents, and the old verify scripts are gone; nothing in src or tests imports them; the RUNNER_POLL_ISSUE_IDS setting and SkeletonExemption no longer exist"
+            - "Every kept service is bound explicitly in DI and the app and worker refuse to start if one is missing or misconfigured; the lab deploy passes"
+            - "Every kept journey (sign_a_gate, release_a_wave, work_changes_after_approval, decide_blind_first, hire_a_role, hostile_bug_report, onboard_a_programme, database_roles) passes; as-built rows of removed behaviour say replaced and by which task"
+          proof:
+            kind: command
+            command: "make check && make test && make journeys -- tests/journeys/sign_a_gate tests/journeys/release_a_wave tests/journeys/work_changes_after_approval"
+            expected: "exit 0 against mandate-sandbox"
+            evidence_expected: "PR body"
+
       - id: TASK-W2-14
         implements: [REQ-22, REQ-23, REQ-24, REQ-30, REQ-32, REQ-123]
-        depends_on: []
+        depends_on: [TASK-W2-13]
         model: sonnet
         files:
           - path: src/engine/workflows/contract_rules.py
@@ -980,28 +1017,19 @@ work:
             action: modify
           - path: src/business_services/release/merge_service.py
             action: modify
-          - path: src/di/wiring.py
-            action: modify
-          - path: src/business_services/intake/outline_intake_service.py
-            action: delete
-          - path: src/business_services/readiness/readiness_service.py
-            action: delete
-          - path: tests/verify/verify_intake_to_prd.py
-            action: delete
         exit:
           criteria:
             - "Mandate loads prayog-skills v3.0.0-rc.5 (3a49701) at the pin: PRD candidates and promotion, artifact lifecycles with the gate that drops each walk-time paper, the question record with options, the ground-prd node, ready gate PRs; a contract field Mandate does not know is refused with its name"
             - "The PRD gate passes only for the promoted PRD with no blocking question open, read from the ledger, so the sign dropping the readiness papers in the same PR changes nothing; REVIEWERS, the v3 signoff, Mandate's check and the merge by Mandate's App still hold"
-            - "A failed full check after signing no longer converts the PR to draft; the API process starts without RUNNER_POLL_ISSUE_IDS and the worker still requires it"
-            - "The superseded outline intake, readiness service, their journeys and the old verify script are gone; their as-built rows say replaced"
+            - "A failed full check after signing no longer converts the PR to draft"
           proof:
             kind: command
-            command: "make journeys -- tests/journeys/onboard_a_programme tests/journeys/app_starts_wired tests/journeys/sign_a_gate tests/journeys/release_a_wave"
+            command: "make journeys -- tests/journeys/onboard_a_programme tests/journeys/sign_a_gate tests/journeys/release_a_wave"
             expected: "exit 0 against mandate-sandbox on rc.5"
             evidence_expected: "PR body"
 
-      # TASK-W2-15, 16, 19 and 21 were folded on 2 Dec 2026 (KD): into TASK-W2-14 (cleanup,
-      # PRD gate rule), TASK-W2-18 (policy v0) and TASK-W2-20 (agents running skills).
+      # TASK-W2-15, 16, 19 and 21 were folded on 2 Dec 2026 (KD): cleanup into TASK-W2-13,
+      # the PRD gate rule into TASK-W2-14, policy v0 into TASK-W2-18 and agents running skills into TASK-W2-20.
 
       - id: TASK-W2-17
         implements: [REQ-05]
